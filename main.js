@@ -28,3 +28,14 @@ const findByCity = (city) => { //Find members by city
 console.log("Jäseniä yhteensä:", countMembers());   // Jäseniä yhteensä: 6 //Print the total number of members to the console.
 // tulostaa taulukon Oulun jäsenistä: [{ … Aino … }, { … Sara … }]
 console.log("Oulussa:", findByCity("Oulu")); //Print the array of members from Oulu to the console.
+
+// test: adding a member must not change the original list
+// const newList = addMember(members, { id: 7, firstName: "Veera", city: "Kemi", birthYear: 2008, paid: false }); //Add a new member to the members array and store the result in newList. This should not change the original members array.
+// console.log(newList.length, members.length); // tulostaa 7 6, koska alkuperäinen lista ei muutu //Prints the lengths of newList and members to the console. It should show 7 for newList and 6 for members, indicating that the original list has not changed.
+// console.log(removeMember(members, 2).length); // tulostaa 5, koska alkuperäinen lista ei muutu //Prints the length of the members array after removing a member with id 2. It should show 5, indicating that the original list has not changed.
+
+// console.log(markAsPaid(members, 2)[1].paid, members[1].paid); // tulostaa true false, koska alkuperäinen lista ei muutu
+
+// console.log(filterBy(members, " OULU ").length); // tulostaa 2, koska Oulussa on 2 jäsentä
+
+// console.log(stats(members)); // tulostaa { count: 6, paidMembers: 3, unpaidMembers: 3, averageAge: 18.7, byCity: { Oulu: 2, Kemi: 1, Rovaniemi: 1, Tornio: 1, Kemijärvi: 1 } }
