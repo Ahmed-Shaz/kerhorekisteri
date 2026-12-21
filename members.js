@@ -1,6 +1,10 @@
 // return a new list with the new member added to the end of the list.
-const addMember = (list, newMember) => { // list is an array of members, newMember is an object with the new member's data.
-    return [...list, newMember]; // return a new array with the new member added to the end of the list.
+const addMember = (list, member) => { // list is an array of members, member is an object with the new member's data.
+  validateMember(member); // validate the new member's data before adding it to the list.
+  if (list.some(existing => existing.email === member.email)) { // check if the new member's email already exists in the list.
+    throw new ValidationError("email", "Sähköpostiosoite on jo käytössä"); // if the email already exists, throw a ValidationError.
+  }
+    return [...list, member]; // return a new array with the new member added to the end of the list.
 };
 
 const removeMember = (list, id) => { // list is an array of members, id is the id of the member to be removed.
