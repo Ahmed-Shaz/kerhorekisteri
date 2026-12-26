@@ -1,5 +1,5 @@
 // validation.js
-class ValidationError extends Error {
+export class ValidationError extends Error {
   constructor(field, message) {
     super(message);
     this.name = "ValidationError";
@@ -11,7 +11,7 @@ class ValidationError extends Error {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 // returns true, or throws a ValidationError for the first error found
-const validateMember = (member) => {
+export const validateMember = (member) => {
   // firstName: a string with 2-40 characters (spaces at the edges don't count)
   if (typeof member.firstName !== "string"
       || member.firstName.trim().length < 2

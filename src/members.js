@@ -1,5 +1,7 @@
+import { validateMember, ValidationError } from "./validation.js"; // import the validateMember function and ValidationError class from the validation.js file.
+
 // return a new list with the new member added to the end of the list.
-const addMember = (list, member) => { // list is an array of members, member is an object with the new member's data.
+export const addMember = (list, member) => { // list is an array of members, member is an object with the new member's data.
   validateMember(member); // validate the new member's data before adding it to the list.
   if (list.some(existing => existing.email === member.email)) { // check if the new member's email already exists in the list.
     throw new ValidationError("email", "Sähköpostiosoite on jo käytössä"); // if the email already exists, throw a ValidationError.
@@ -7,14 +9,14 @@ const addMember = (list, member) => { // list is an array of members, member is 
     return [...list, member]; // return a new array with the new member added to the end of the list.
 };
 
-const removeMember = (list, id) => { // list is an array of members, id is the id of the member to be removed.
+export const removeMember = (list, id) => { // list is an array of members, id is the id of the member to be removed.
     return list.filter(member => member.id !== id); // return a new array with the member with the given id removed from the list.
 };
 
-const markAsPaid = (list, id) => list.map(member => member.id === id ? { ...member, paid: true } : member);
+export const markAsPaid = (list, id) => list.map(member => member.id === id ? { ...member, paid: true } : member);
  // list is an array of members, id is the id of the member to be marked as paid.
 
- const filterBy = (list, searchTerm = "") => { // list is an array of members, searchTerm is a string to filter the members by..
+ export const filterBy = (list, searchTerm = "") => { // list is an array of members, searchTerm is a string to filter the members by..
   const term = searchTerm.trim().toLowerCase(); // remove whitespace from the beginning and end of the search term and convert it to lowercase.
   if (term === "") return list; // if the search term is empty, return the original list.
   return list.filter(({ firstName, lastName, city }) => // return a new array with the members that match the search term.
@@ -22,7 +24,7 @@ const markAsPaid = (list, id) => list.map(member => member.id === id ? { ...memb
   );
 };
 
-const stats = (list, year = 2026) => { // list is an array of members, year is the current year (default is 2026).
+export const stats = (list, year = 2026) => { // list is an array of members, year is the current year (default is 2026).
   const count = list.length; // get the number of members in the list.
   const paidMembers = list.filter(member => member.paid).length; // get the number of members that have paid.
   const unpaidMembers = count - paidMembers; // get the number of members that have not paid.

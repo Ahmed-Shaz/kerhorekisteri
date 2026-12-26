@@ -4,15 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kerhorekisteri</title>
+
+    <style>
+  /* unpaid members are shown in red */
+  .unpaid { color: crimson; }
+  .error { color: crimson; }
+</style>
+
 </head>
+
+
 <body>
     <h1>Kerhorekisteri</h1>
-    <p>Avaa konsoli</p>
-    <script src="data.js"></script>
-    <script src="validation.js"></script>
-    <script src="members.js"></script>
-    <script src="main.js"></script>
-    <script src="test.js"></script>
+<section id="stats"></section>
+
+<form id="form">
+  <input name="firstName" placeholder="Etunimi">
+  <input name="lastName" placeholder="Sukunimi">
+  <input name="email" placeholder="Sähköposti">
+  <input name="birthYear" type="number" placeholder="Syntymävuosi">
+  <input name="city" placeholder="Kaupunki" required>
+  <button>Lisää jäsen</button>
+  <p id="error" class="error"></p>
+</form>
+
+<input id="search" placeholder="Hae nimellä tai kaupungilla">
+<ul id="list"></ul>
+    
+    <script type="module" src="src/main.js"></script>
     
 </body>
 </html>
