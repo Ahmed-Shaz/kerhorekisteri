@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kerhorekisteri</title>
+
+    <style>
+      /* unpaid members are shown in red */
+      .unpaid { color: crimson; }
+      .error { color: crimson; }
+    </style>
+  </head>
+
+  <body>
+    <h1>Kerhorekisteri</h1>
+    <p id="status"></p>
+    <section id="stats"></section>
+
+    <form id="form">
+      <input name="firstName" placeholder="Etunimi">
+      <input name="lastName" placeholder="Sukunimi">
+      <input name="email" placeholder="Sähköposti">
+      <input name="birthYear" type="number" placeholder="Syntymävuosi">
+      <input name="city" placeholder="Kaupunki" required>
+      <button>Lisää jäsen</button>
+      <p id="error" class="error"></p>
+    </form>
+
+    <input id="search" placeholder="Hae nimellä tai kaupungilla">
+    <ul id="list"></ul>
+
+    <!-- Vite loads our code from here as a module -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
